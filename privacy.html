@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What we count, Iramala Games</title><meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="ink.css">
+<style>main{max-width:720px;margin:auto;padding:28px 20px 60px}h1{margin:22px 0 18px}h2{font-size:28px;margin:34px 0 8px}ul{padding-left:1.2em}li{margin:6px 0}#say{font-weight:700;min-height:1.5em}</style></head><body><main>
+<a id="home" href="./">Iramala Games</a>
+<div id="text"></div>
+<button type="button" id="sw" class="main"></button><p id="say" role="status"></p>
+</main><script src="ink.js"></script><script src="games.js"></script><script>{
+const es=new URLSearchParams(location.search).get('lang')==='es',$=i=>document.getElementById(i);
+document.documentElement.lang=es?'es':'en';
+if(es){document.title='Qué contamos, Iramala Games';$('home').href='./?lang=es'}
+$('text').innerHTML=es?`<h1>Qué contamos</h1>
+<p>Queremos saber si alguien juega y qué juegos gustan, para mejorarlos. Para eso llevamos unos totales, y nada más.</p>
+<h2>Lo que se suma</h2><ul><li>Páginas abiertas, visitas del día, y partidas empezadas y terminadas de cada juego.</li><li>El país desde el que se juega.</li><li>La web desde la que se llega, solo el nombre (por ejemplo, google.com).</li><li>Si es la primera visita a ese juego o ya habías estado.</li></ul>
+<h2>Lo que no se guarda</h2><p>Ni tu dirección IP, ni tu nombre, ni ningún código que te identifique. No hay cookies de seguimiento ni anuncios, y no vendemos ni cruzamos estos datos.</p>
+<h2>Lo que recuerda tu navegador</h2><p>Para saber si ya habías estado, tu navegador guarda dos fechas por juego: la primera visita y la última. Dejan de usarse a los 90 días y nunca se envían. Algunos juegos guardan también ahí tu racha o tus ajustes.</p>
+<h2>Quién más interviene</h2><p>Las páginas están en GitHub y los totales en Supabase. Como cualquier web, reciben tu dirección IP para poder responderte. Whereabouts tiene además una clasificación con el apodo que elijas, y los juegos de canciones usan YouTube.</p>
+<h2>Si prefieres no contar</h2><p>Púlsalo una vez y vale para todos los juegos en este navegador, durante un año. Si tu navegador envía la señal Global Privacy Control, ya no te contamos.</p>`:`<h1>What we count</h1>
+<p>We want to know whether anyone plays, and which games people like, so we can improve them. For that we keep a few totals, and nothing else.</p>
+<h2>What gets added up</h2><ul><li>Pages opened, visits that day, and rounds started and finished in each game.</li><li>The country people play from.</li><li>The website they came from, name only (google.com, for example).</li><li>Whether it is a first visit to that game or a return.</li></ul>
+<h2>What is not kept</h2><p>Your IP address, your name, or any code that identifies you. There are no tracking cookies and no adverts, and we don’t sell these numbers or combine them with anything.</p>
+<h2>What your browser remembers</h2><p>To tell a first visit from a return, your browser keeps two dates for each game: your first visit and your last. They stop being used after 90 days and are never sent. Some games also keep your streak or your settings there.</p>
+<h2>Who else is involved</h2><p>The pages are on GitHub and the totals are in Supabase. Like any website, they receive your IP address so they can answer you. Whereabouts also has a leaderboard with the nickname you choose, and the song games use YouTube.</p>
+<h2>If you’d rather not be counted</h2><p>Press this once and it covers every game in this browser, for a year. If your browser sends the Global Privacy Control signal, we already leave you out.</p>`;
+const T=es?['No me contéis','Volved a contarme','Hecho. Este navegador ya no cuenta.','Hecho. Este navegador vuelve a contar.']:['Don’t count me','Count me again','Done. This browser is no longer counted.','Done. This browser is counted again.'];
+let out=/(^|; )nocount=1/.test(document.cookie);const draw=()=>$('sw').textContent=T[+out];draw();
+$('sw').onclick=()=>{out=!out;IRAMALA.counting(!out);draw();$('say').textContent=T[out?2:3]};
+}</script></body></html>

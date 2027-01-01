@@ -21,6 +21,8 @@ h1::after{transform:translate(6px,5px)}
 #die{width:min(100%,520px);margin:-6px auto -4px;padding:0;border:0;background:none;display:block;border-radius:20px}
 #die svg{width:100%;height:auto;overflow:visible}
 #pick{display:grid;gap:12px;min-height:150px;align-content:start;justify-items:start}
+#who{border:0;margin:0 0 4px;padding:0}#who legend{padding:0;margin-bottom:8px;font-weight:700}#who div{display:flex;flex-wrap:wrap;gap:8px}
+#who button{min-height:48px;padding:8px 14px;font-size:17px;border-width:2px}#who [aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:3px 3px 0 var(--pink)}
 #pick .main{min-width:min(100%,300px)}
 #got{margin:0;font-size:20px;line-height:1.35;max-width:none}
 #got b{font:400 30px/1.15 var(--slab);color:var(--blue);display:block}
@@ -28,7 +30,7 @@ h1::after{transform:translate(6px,5px)}
 .btn{display:inline-flex;align-items:center;background:var(--blue);color:#fff;text-decoration:none;box-shadow:5px 5px 0 var(--pink);padding-inline:26px}
 .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--pink)}
 section{padding-block:44px 52px}
-#daily{background:var(--pink-tint)}#party{background:var(--blue-tint)}
+#solo{background:var(--pink-tint)}#pair{background:#fff}#group{background:var(--blue-tint)}#pair li a{background:var(--pink-tint)}
 section p{margin:10px 0 0;max-width:34em}
 h2{font-size:clamp(36px,6vw,60px)}
 ul{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -37,10 +39,10 @@ li a{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap
 li a>svg{width:92px;height:92px;grid-row:1/4}
 li b{font:400 25px/1.12 var(--slab);color:var(--blue);text-wrap:balance}
 li small{font-size:15px;font-weight:600;margin-top:4px}
-li a:hover{box-shadow:6px 6px 0 var(--blue)}#party li a:hover{box-shadow:6px 6px 0 var(--pink)}
+li a:hover{box-shadow:6px 6px 0 var(--blue)}#group li a:hover{box-shadow:6px 6px 0 var(--pink)}
 li a:hover b{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:4px;text-underline-offset:4px}
 li i{position:absolute;right:10px;top:-14px;font:400 19px/1 var(--slab);color:var(--pink);background:var(--paper);border:3px solid;border-radius:5px;padding:4px 8px 5px;transform:rotate(6deg)}
-footer{padding-block:34px 44px}footer p{margin:0;max-width:36em}
+footer{padding-block:34px 44px}footer p{margin:0 0 10px;max-width:36em}
 @media(min-width:620px) and (max-width:899px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}.hero .t{grid-column:1/-1}#die{grid-row:2}#pick{align-self:center}}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:36px;padding-bottom:48px}.t{padding-top:20px}#die{grid-column:2;grid-row:1/3;width:100%}#pick{padding-top:30px}}
 @media(min-width:1000px){ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -50,31 +52,38 @@ footer{padding-block:34px 44px}footer p{margin:0;max-width:36em}
 <div class="hero">
 <div class="t"><h1>Iramala Games</h1><p id="lead"></p></div>
 <button type="button" id="die"></button>
-<div id="pick"><p id="got" role="status"></p><div class="row" id="act"></div></div>
+<div id="pick"><fieldset id="who"><legend></legend><div></div></fieldset><p id="got" role="status"></p><div class="row" id="act"></div></div>
 </div></div></header>
 <main>
-<section id="daily"><div class="wrap"><h2></h2><p></p><ul></ul></div></section>
-<section id="party"><div class="wrap"><h2></h2><p></p><ul></ul></div></section>
+<section id="solo"><div class="wrap"><h2></h2><p></p><ul></ul></div></section>
+<section id="pair"><div class="wrap"><h2></h2><p></p><ul></ul></div></section>
+<section id="group"><div class="wrap"><h2></h2><p></p><ul></ul></div></section>
 </main>
-<footer><div class="wrap"><p id="foot"></p></div></footer>
+<footer><div class="wrap"><p id="foot"></p><p><a id="priv" href="privacy.html"></a></p></div></footer>
 <script src="ink.js"></script><script src="games.js"></script>
 <script>{
 const $=i=>document.getElementById(i),{GAMES,draw}=IRAMALA,T={
 en:{desc:'Free games to play on your own with a coffee, or with a room full of people and one phone.',
  lead:'Free games for a quiet coffee or a <s>civilised</s> <span class="hand">noisy</span> room. No sign-up, no adverts.',
  roll:'Roll for a game',again:'Roll again',play:'Play it',die:'Roll the die to pick a game',only:'In English only',both:'In English and Spanish',fresh:'New',
- daily:['A fresh one every day','Five questions, the same for everyone. Then come back tomorrow.'],
- party:['One phone, lots of people','For after dinner, or instead of it.'],
- foot:'More games are on the way. They start as somebody’s bad idea at dinner.'},
+ solo:['Just you','A fresh one every day: five questions, the same for everyone. Then come back tomorrow.'],
+ pair:['Two of you','Any two people will do. You don’t have to be a couple.'],who:'Who’s playing?',kinds:{all:'Anyone',solo:'Just me',pair:'Two of us',group:'A group'},
+ group:['A whole group','One phone and lots of people. For after dinner, or instead of it.'],
+ foot:'More games are on the way. They start as somebody’s bad idea at dinner.',priv:'What we count'},
 es:{desc:'Juegos gratis para jugar a solas con un café, o con la casa llena de gente y un solo móvil.',
  lead:'Juegos gratis para un café tranquilo o una casa <s>formal</s> <span class="hand">ruidosa.</span> Sin registro y sin anuncios.',
  roll:'Que elija el dado',again:'Otra vez',play:'Jugar',die:'Tira el dado para elegir un juego',only:'Solo en inglés',both:'En inglés y en español',fresh:'Nuevo',
- daily:['Uno nuevo cada día','Cinco preguntas, las mismas para todos. Y mañana, otras cinco.'],
- party:['Un móvil y mucha gente','Para después de cenar, o en vez de cenar.'],
- foot:'Vienen más juegos. Todos empiezan como una mala idea de alguien en una cena.'}};
+ solo:['Para ti solo','Uno nuevo cada día: cinco preguntas, las mismas para todos. Y mañana, otras cinco.'],
+ pair:['Para dos','Valen dos personas cualesquiera. No hace falta ser pareja.'],who:'¿Quién juega?',kinds:{all:'Da igual',solo:'Solo yo',pair:'Somos dos',group:'Un grupo'},
+ group:['Para un grupo','Un móvil y mucha gente. Para después de cenar, o en vez de cenar.'],
+ foot:'Vienen más juegos. Todos empiezan como una mala idea de alguien en una cena.',priv:'Qué contamos'}};
 let L=new URLSearchParams(location.search).get('lang');
 try{L=T[L]?L:localStorage.lang}catch(e){}
 if(!T[L])L='en';
+// Who is playing: 'all', or one of the kinds. ?for=solo, pair or group opens the page on that kind.
+const KINDS=['solo','pair','group'].filter(k=>GAMES.some(g=>g.kind===k));
+let who=new URLSearchParams(location.search).get('for');if(!KINDS.includes(who))who='all';
+const fits=()=>GAMES.filter(g=>who==='all'||g.kind===who);
 let faces=[8,5,1].map(i=>GAMES[i]),won=null,rolling=0;
 
 // The die: each face is a 100 by 100 square, laid on the cube with a matrix. The top face is the one that counts.
@@ -90,15 +99,15 @@ const die=turn=>{$('die').innerHTML=`<svg viewBox="-180 -165 360 325" aria-hidde
 ${SIDE.map((m,i)=>`<g transform="${m}">${i<2?'':`<circle cx="50" cy="50" r="43" fill="#f3f5f1"/>`}${art(faces[i],i===1?'#f3f5f1':'#ff4f7b','#1f49d8')}</g>`).join('')}
 </g></svg>`};
 const any=not=>{const a=GAMES.filter(g=>!not.includes(g));return a[Math.random()*a.length|0]};
-const mix=()=>{const a=any([won]),b=any([a]);faces=[a,b,any([a,b])]};
+const mix=()=>{const f=fits(),l=f.length>1?f.filter(g=>g!==won):f,a=l[Math.random()*l.length|0],b=any([a]);faces=[a,b,any([a,b])]};
 const pick=()=>{const t=T[L];
  $('got').innerHTML=won&&!rolling?`<b>${won.name[L]}</b>${won.tag[L]}`:'';
  $('act').innerHTML=won&&!rolling?`<a class="btn" href="${won.link(L)}">${t.play}</a><button type="button" id="roll">${t.again}</button>`:`<button type="button" class="main" id="roll"${rolling?' disabled':''}>${t.roll}</button>`;
  $('roll').onclick=roll};
 const roll=()=>{if(rolling)return;
- const last=won,focus=document.activeElement?.id==='roll',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const focus=document.activeElement?.id==='roll',still=matchMedia('(prefers-reduced-motion:reduce)').matches;
  let n=still?1:9;rolling=1;pick();
- const step=()=>{do mix();while(faces[0]===last&&n===1);die(--n?[14,-12,22,-5,9,-16][n%6]:0);
+ const step=()=>{mix();die(--n?[14,-12,22,-5,9,-16][n%6]:0);
   if(n)return setTimeout(step,70+(9-n)*12);
   won=faces[0];rolling=0;pick();if(focus)$('roll').focus()};
  step()};
@@ -108,12 +117,16 @@ const show=()=>{const t=T[L],R=document.documentElement;
  R.lang=L;document.querySelector('meta[name=description]').content=t.desc;
  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.lang===L);
  $('lang').ariaLabel=L==='es'?'Idioma':'Language';
- $('lead').innerHTML=t.lead;$('foot').textContent=t.foot;$('die').ariaLabel=t.die;
- for(const k of['daily','party']){const s=$(k);
+ $('lead').innerHTML=t.lead;$('foot').textContent=t.foot;$('priv').textContent=t.priv;$('priv').href='privacy.html'+(L==='es'?'?lang=es':'');$('die').ariaLabel=t.die;
+ $('who').firstChild.textContent=t.who;
+ $('who').lastChild.innerHTML=['all',...KINDS].map(k=>`<button type="button" id="for-${k}" aria-pressed="${k===who}">${t.kinds[k]}</button>`).join('');
+ for(const k of['solo','pair','group']){const s=$(k);s.hidden=!KINDS.includes(k)||who!=='all'&&who!==k;
   s.querySelector('h2').textContent=t[k][0];s.querySelector('p').textContent=t[k][1];
   s.querySelector('ul').innerHTML=GAMES.filter(g=>g.kind===k).map(g=>`<li><a href="${g.link(L)}">${draw(g,3.4)}<b${g.langs.includes(L)?'':' lang="en"'}>${g.name[L]}</b><span>${g.about[L]}</span><small>${g.langs.includes('es')?t.both:t.only}</small>${g===GAMES.at(-1)?`<i>${t.fresh}</i>`:''}</a></li>`).join('')}
  pick()};
 $('lang').onclick=e=>{if(!e.target.lang||e.target.id)return;L=e.target.lang;try{localStorage.lang=L}catch(e){}show()};
+$('who').onclick=e=>{const k=e.target.id.slice(4);if(!T.en.kinds[k]||rolling)return;who=k;won=null;show();$('for-'+k).focus()};
+if(who!=='all')mix();
 die(0);show();
 }</script>
 </body></html>
