@@ -52,6 +52,10 @@ const GAMES=[
   icon:['M6 6H58V44H30L16 58V44H6Z','M24 20Q24 13 32 13 40 14 40 20 39 25 32 27V30M32 37V37.5'],
   tag:{en:'Ten questions, your topics',es:'Diez preguntas a tu gusto'},
   about:{en:'Pick your topics and answer ten questions. Each answer tells you why, and who says so.',es:'Elige tus temas y contesta diez preguntas. Cada respuesta te cuenta el porqué y quién lo dice.'}},
+ {web:'onreflection',kind:'solo',langs:'en es',name:{en:'On Reflection',es:'Pensándolo bien'},
+  icon:['M32 36Q10 38 8 16 28 14 32 36ZM32 28Q34 8 56 8 56 28 32 28Z','M32 60V28M14 60H50M18 24 32 36M46 16 32 28'],
+  tag:{en:'One good thought a day',es:'Una buena idea al día'},
+  about:{en:'Not quite a game. A card a day: cross out the first thought, keep the second, and do one small good thing.',es:'Más que un juego, una tarjeta al día: tacha el primer pensamiento, quédate con el segundo y haz una cosa buena, aunque sea pequeña.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
