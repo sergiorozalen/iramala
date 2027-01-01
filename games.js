@@ -48,6 +48,10 @@ const GAMES=[
   icon:['M8 6H40V32H22L12 42V32H8ZM28 24H58V50H52V60L42 50H28Z',''],
   tag:{en:'A talk for two',es:'Conversación para dos'},
   about:{en:'Questions for two that start easy and get closer. One asks, the other goes first.',es:'Preguntas para dos que empiezan fáciles y se van acercando. Una persona pregunta y la otra contesta primero.'}},
+ {web:'sayswho',kind:'solo',langs:'en es',name:{en:'Says Who?',es:'¿Quién lo dice?'},
+  icon:['M6 6H58V44H30L16 58V44H6Z','M24 20Q24 13 32 13 40 14 40 20 39 25 32 27V30M32 37V37.5'],
+  tag:{en:'Ten questions, your topics',es:'Diez preguntas a tu gusto'},
+  about:{en:'Pick your topics and answer ten questions. Each answer tells you why, and who says so.',es:'Elige tus temas y contesta diez preguntas. Cada respuesta te cuenta el porqué y quién lo dice.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
