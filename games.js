@@ -64,6 +64,10 @@ const GAMES=[
   icon:['M8 26Q8 4 32 4 54 6 56 26L62 38 56 41 57 52Q52 58 42 56L42 62H18V52Q8 42 8 26Z','M14 12H40V32H14ZM20 22H34'],
   tag:{en:'Guess who you are',es:'Adivina quién eres'},
   about:{en:'Everyone knows who or what you are except you. Ask yes or no questions until you work it out.',es:'Todo el mundo sabe quién o qué eres menos tú. Haz preguntas de sí o no hasta que lo descubras.'}},
+ {web:'pulltheotherone',kind:'group',langs:'en es',name:{en:'Pull the Other One',es:'¡Anda ya!'},
+  icon:['M18 4H38V34Q40 40 52 42 60 44 60 54V58H18Z','M18 50H60M38 24H29M38 14H29'],
+  tag:{en:'True or false',es:'¿Verdad o mentira?'},
+  about:{en:'Very strange stories, or your own. Did it happen, or did somebody make it up? Vote in teams.',es:'Historias rarísimas, o las vuestras. ¿Ha pasado o se lo ha inventado alguien? Votad por equipos.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
