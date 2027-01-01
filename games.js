@@ -60,6 +60,10 @@ const GAMES=[
   icon:['M4 18Q18 11 32 19 46 11 60 18 63 46 46 48 37 48 32 39 27 48 18 48 1 46 4 18ZM12 28Q19 21 27 31 18 36 12 28ZM52 28Q45 21 37 31 46 36 52 28Z',''],
   tag:{en:'Find the impostor',es:'A por el impostor'},
   about:{en:'Pass the phone round. Everyone sees the secret word except the impostor, who has to act natural.',es:'Pasad el móvil. Todos ven la palabra secreta menos el impostor, que tiene que disimular.'}},
+ {web:'doibite',kind:'group',langs:'en es',name:{en:'Do I Bite?',es:'¿Muerdo?'},
+  icon:['M8 26Q8 4 32 4 54 6 56 26L62 38 56 41 57 52Q52 58 42 56L42 62H18V52Q8 42 8 26Z','M14 12H40V32H14ZM20 22H34'],
+  tag:{en:'Guess who you are',es:'Adivina quién eres'},
+  about:{en:'Everyone knows who or what you are except you. Ask yes or no questions until you work it out.',es:'Todo el mundo sabe quién o qué eres menos tú. Haz preguntas de sí o no hasta que lo descubras.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
