@@ -44,6 +44,10 @@ const GAMES=[
   icon:['M12 26H52L46 60H18ZM12 26Q4 18 14 14 16 4 26 8 34 2 40 8 52 6 51 15 60 20 52 26Z','M25 26 27 60M39 26 37 60'],
   tag:{en:'Film charades',es:'Películas con mímica'},
   about:{en:'Film charades. It only picks films that everyone in the room should know.',es:'Películas con mímica. Solo salen las que debería conocer todo el mundo en la sala.'}},
+ {web:'youfirst',kind:'pair',langs:'en es',name:{en:'You First',es:'Tú primero'},
+  icon:['M8 6H40V32H22L12 42V32H8ZM28 24H58V50H52V60L42 50H28Z',''],
+  tag:{en:'A talk for two',es:'Conversación para dos'},
+  about:{en:'Questions for two that start easy and get closer. One asks, the other goes first.',es:'Preguntas para dos que empiezan fáciles y se van acercando. Una persona pregunta y la otra contesta primero.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
