@@ -24,7 +24,7 @@ const GAMES=[
   icon:['M22 24A17 17 0 1 0 22 58 17 17 0 1 0 22 24ZM22 32A9 9 0 1 1 22 50 9 9 0 1 1 22 32ZM44 24A17 17 0 1 0 44 58 17 17 0 1 0 44 24ZM44 32A9 9 0 1 1 44 50 9 9 0 1 1 44 32Z','M37 14 41 7H47L51 14 44 23Z'],
   tag:{en:'For couples',es:'Para parejas, en inglés'},
   about:{en:'For couples. Find out how well you know each other, in front of everyone.',es:'Para parejas. Descubrid cuánto os conocéis, delante de todos.'}},
- {web:'dilemmas',old:'dilemmas',moved:false,kind:'party',langs:'en',name:{en:'Dilemmas',es:'Dilemmas'},
+ {web:'dilemmas',old:'dilemmas',moved:true,kind:'party',langs:'en',name:{en:'Dilemmas',es:'Dilemmas'},
   icon:['M29 10H35V50H46V58H18V50H29ZM4 36H26Q24 46 15 46 6 46 4 36ZM38 36H60Q58 46 49 46 40 46 38 36Z','M10 16H54M15 16 6 36M15 16 24 36M49 16 40 36M49 16 58 36'],
   tag:{en:'For arguing',es:'Para discutir, en inglés'},
   about:{en:'One reads, the rest argue. Once you’ve made up your mind, there’s a twist.',es:'Uno lee y los demás discuten. Cuando ya lo tienes claro, la cosa se complica.'}},
