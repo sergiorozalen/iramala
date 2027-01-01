@@ -56,6 +56,10 @@ const GAMES=[
   icon:['M32 36Q10 38 8 16 28 14 32 36ZM32 28Q34 8 56 8 56 28 32 28Z','M32 60V28M14 60H50M18 24 32 36M46 16 32 28'],
   tag:{en:'One good thought a day',es:'Una buena idea al día'},
   about:{en:'Not quite a game. A card a day: cross out the first thought, keep the second, and do one small good thing.',es:'Más que un juego, una tarjeta al día: tacha el primer pensamiento, quédate con el segundo y haz una cosa buena, aunque sea pequeña.'}},
+ {web:'actnatural',kind:'group',langs:'en es',name:{en:'Act Natural',es:'Disimula'},
+  icon:['M4 18Q18 11 32 19 46 11 60 18 63 46 46 48 37 48 32 39 27 48 18 48 1 46 4 18ZM12 28Q19 21 27 31 18 36 12 28ZM52 28Q45 21 37 31 46 36 52 28Z',''],
+  tag:{en:'Find the impostor',es:'A por el impostor'},
+  about:{en:'Pass the phone round. Everyone sees the secret word except the impostor, who has to act natural.',es:'Pasad el móvil. Todos ven la palabra secreta menos el impostor, que tiene que disimular.'}},
 ];
 for(const g of GAMES){
  g.host=g.old&&!g.moved?g.old+'.irreflexiones.com':g.web+'.iramala.com';
