@@ -1,4 +1,4 @@
-# Iramala
+# Iramala Games
 
 The home page of [iramala.com](https://iramala.com), in English (default) and Spanish. A static site: no build, no server, no cookies. The language choice stays in the visitor's browser.
 

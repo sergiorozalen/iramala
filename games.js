@@ -1,5 +1,5 @@
-// The one list of Iramala games. The home page draws its cards from it, and every game loads it
-// to show "More from Iramala", so publishing this file updates them all.
+// The one list of Iramala Games. The home page draws its cards from it, and every game loads it
+// to show "More from Iramala Games", so publishing this file updates them all.
 // To add a game: one more entry in GAMES, and the two-line block from the README in its page.
 //   web: its subdomain of iramala.com.   kind: 'daily' or 'party'.   langs: the languages it can be played in.
 //   icon: a 64 by 64 drawing in two strokes, the shape (filled in pink) and the details.
@@ -52,7 +52,7 @@ for(const g of GAMES){
 const draw=(g,w=4)=>`<svg viewBox="-4 -4 74 74" aria-hidden="true"><path d="${g.icon[0]}" fill="#ff4f7b" fill-rule="evenodd" transform="translate(4 4)"/><path d="${g.icon.join('')}" fill="none" stroke="#1f49d8" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 return{HOME,GAMES,draw};
 })();
-// "More from Iramala", inside each game.
+// "More from Iramala Games", inside each game.
 (()=>{try{
 const {HOME,GAMES,draw}=IRAMALA,place=document.getElementById('more-games')||document.getElementById('juegos');
 if(!place||place.shadowRoot)return;
@@ -83,7 +83,7 @@ const paint=()=>{
  const list=GAMES.filter(g=>!here(g)).sort((a,b)=>speaks(b)-speaks(a)).map(g=>{
   const a=el('a',{href:g.link(lang)},el('b',{textContent:g.name[lang],lang:speaks(g)?lang:'en'}),el('span',{textContent:g.tag[lang]}));
   a.insertAdjacentHTML('afterbegin',draw(g));return a});
- root.replaceChildren(el('style',{textContent:css}),el('section',{ariaLabel:lang==='es'?'Otros juegos':'Other games'},el('p',{},lang==='es'?'Más juegos de ':'More from ',el('a',{href:HOME+(lang==='es'?'?lang=es':''),textContent:'Iramala'})),el('div',{},...list)));
+ root.replaceChildren(el('style',{textContent:css}),el('section',{ariaLabel:lang==='es'?'Otros juegos':'Other games'},el('p',{},lang==='es'?'Más juegos de ':'More from ',el('a',{href:HOME+(lang==='es'?'?lang=es':''),textContent:'Iramala Games'})),el('div',{},...list)));
 };
 paint();
 // Games with a language switch change the page's lang: the list follows.
