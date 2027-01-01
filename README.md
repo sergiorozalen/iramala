@@ -10,6 +10,7 @@ The home page of [iramala.com](https://iramala.com), in English (default) and Sp
 <script async src="https://iramala.com/games.js" onerror="document.getElementById('more-games').style.display='none'"></script>
 ```
 
+- **Way back:** "Iramala Games", at the top of each game, is an underlined link to `https://iramala.com/` (`?lang=es` from the Spanish version). If leaving would lose a round that is not saved, it asks first. Screens of a game that have a Menu button can leave it out.
 - **Look:** `ink.css` and `ink.js`, the same two files in every game.
 - **Words of this page:** `T`, in `index.html`. `?lang=es` opens it in Spanish.
 - **`moved`**, in `games.js`: set it to `true` once a game answers at its iramala.com address. Until then its links go to irreflexiones.com.
