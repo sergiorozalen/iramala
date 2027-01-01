@@ -38,7 +38,6 @@ li{display:grid}
 li a{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 16px;align-content:start;padding:20px 18px 22px;background:var(--paper);border-radius:3px;text-decoration:none;font-size:17px;line-height:1.4}
 li a>svg{width:92px;height:92px;grid-row:1/4}
 li b{font:400 25px/1.12 var(--slab);color:var(--blue);text-wrap:balance}
-li small{font-size:15px;font-weight:600;margin-top:4px}
 li a:hover{box-shadow:6px 6px 0 var(--blue)}#group li a:hover{box-shadow:6px 6px 0 var(--pink)}
 li a:hover b{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:4px;text-underline-offset:4px}
 li i{position:absolute;right:10px;top:-14px;font:400 19px/1 var(--slab);color:var(--pink);background:var(--paper);border:3px solid;border-radius:5px;padding:4px 8px 5px;transform:rotate(6deg)}
@@ -65,14 +64,14 @@ footer{padding-block:34px 44px}footer p{margin:0 0 10px;max-width:36em}
 const $=i=>document.getElementById(i),{GAMES,draw}=IRAMALA,T={
 en:{desc:'Free games to play on your own with a coffee, or with a room full of people and one phone.',
  lead:'Free games for a quiet coffee or a <s>civilised</s> <span class="hand">noisy</span> room. No sign-up, no adverts.',
- roll:'Roll for a game',again:'Roll again',play:'Play it',die:'Roll the die to pick a game',only:'In English only',both:'In English and Spanish',fresh:'New',
+ roll:'Roll for a game',again:'Roll again',play:'Play it',die:'Roll the die to pick a game',fresh:'New',
  solo:['Just you','Nobody else needed. Some have five new questions every day, and some go on for as long as you like.'],
  pair:['Two of you','Any two people will do. You don’t have to be a couple.'],who:'Who’s playing?',kinds:{all:'Anyone',solo:'Just me',pair:'Two of us',group:'A group'},
  group:['A whole group','One phone and lots of people. For after dinner, or instead of it.'],
  foot:'More games are on the way. They start as somebody’s bad idea at dinner.',priv:'What we count'},
 es:{desc:'Juegos gratis para jugar a solas con un café, o con la casa llena de gente y un solo móvil.',
  lead:'Juegos gratis para un café tranquilo o una casa <s>formal</s> <span class="hand">ruidosa.</span> Sin registro y sin anuncios.',
- roll:'Que elija el dado',again:'Otra vez',play:'Jugar',die:'Tira el dado para elegir un juego',only:'Solo en inglés',both:'En inglés y en español',fresh:'Nuevo',
+ roll:'Que elija el dado',again:'Otra vez',play:'Jugar',die:'Tira el dado para elegir un juego',fresh:'Nuevo',
  solo:['Para ti solo','No hace falta nadie más. Unos traen cinco preguntas nuevas cada día y otros duran lo que tú quieras.'],
  pair:['Para dos','Valen dos personas cualesquiera. No hace falta ser pareja.'],who:'¿Quién juega?',kinds:{all:'Da igual',solo:'Solo yo',pair:'Somos dos',group:'Un grupo'},
  group:['Para un grupo','Un móvil y mucha gente. Para después de cenar, o en vez de cenar.'],
@@ -122,7 +121,7 @@ const show=()=>{const t=T[L],R=document.documentElement;
  $('who').lastChild.innerHTML=['all',...KINDS].map(k=>`<button type="button" id="for-${k}" aria-pressed="${k===who}">${t.kinds[k]}</button>`).join('');
  for(const k of['solo','pair','group']){const s=$(k);s.hidden=!KINDS.includes(k)||who!=='all'&&who!==k;
   s.querySelector('h2').textContent=t[k][0];s.querySelector('p').textContent=t[k][1];
-  s.querySelector('ul').innerHTML=GAMES.filter(g=>g.kind===k).map(g=>`<li><a href="${g.link(L)}">${draw(g,3.4)}<b${g.langs.includes(L)?'':' lang="en"'}>${g.name[L]}</b><span>${g.about[L]}</span><small>${g.langs.includes('es')?t.both:t.only}</small>${g===GAMES.at(-1)?`<i>${t.fresh}</i>`:''}</a></li>`).join('')}
+  s.querySelector('ul').innerHTML=GAMES.filter(g=>g.kind===k).map(g=>`<li><a href="${g.link(L)}">${draw(g,3.4)}<b${g.langs.includes(L)?'':' lang="en"'}>${g.name[L]}</b><span>${g.about[L]}</span>${g===GAMES.at(-1)?`<i>${t.fresh}</i>`:''}</a></li>`).join('')}
  pick()};
 $('lang').onclick=e=>{if(!e.target.lang||e.target.id)return;L=e.target.lang;try{localStorage.lang=L}catch(e){}show()};
 $('who').onclick=e=>{const k=e.target.id.slice(4);if(!T.en.kinds[k]||rolling)return;who=k;won=null;show();$('for-'+k).focus()};
